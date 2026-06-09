@@ -49,7 +49,7 @@ const Navbar = () => {
             to="/"
             className="font-bold text-xl md:text-2xl tracking-wider text-white hover:text-cyan-400 transition-colors"
           >
-            AJAY<span className="text-cyan-400">SHARMA</span>
+            CodeWith<span className="text-cyan-400">AJAY</span>
           </Link>
         </motion.div>
 

@@ -206,7 +206,7 @@ const ContactSection = forwardRef((props, ref) => {
                           required
                           value={formState.name}
                           onChange={handleInputChange}
-                          placeholder="John Doe"
+                          placeholder="Full Name.."
                           className="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-3 text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all font-sans text-sm"
                         />
                       </div>
@@ -221,7 +221,7 @@ const ContactSection = forwardRef((props, ref) => {
                           required
                           value={formState.email}
                           onChange={handleInputChange}
-                          placeholder="johndoe@example.com"
+                          placeholder="xyz@gmail.com"
                           className="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-3 text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all font-sans text-sm"
                         />
                       </div>
