@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import HeroSection from '../components/HeroSection';
 import AboutSection from '../components/AboutSection';
 import SkillsSection from '../components/SkillsSection';
+import ExperienceSection from '../components/ExperienceSection';
 import ProjectsSection from '../components/ProjectsSection';
 import EducationSection from '../components/EducationSection';
 import CertificationsSection from '../components/CertificationsSection';
@@ -14,6 +15,7 @@ const MainPortfolio = () => {
   const heroRef = useRef(null);
   const aboutRef = useRef(null);
   const skillsRef = useRef(null);
+  const experienceRef = useRef(null);
   const projectsRef = useRef(null);
   const educationRef = useRef(null);
   const certificationsRef = useRef(null);
@@ -24,6 +26,7 @@ const MainPortfolio = () => {
       '/': heroRef,
       '/about': aboutRef,
       '/skills': skillsRef,
+      '/experience': experienceRef,
       '/projects': projectsRef,
       '/education': educationRef,
       '/certifications': certificationsRef,
@@ -45,6 +48,7 @@ const MainPortfolio = () => {
       <HeroSection ref={heroRef} />
       <AboutSection ref={aboutRef} />
       <SkillsSection ref={skillsRef} />
+      <ExperienceSection ref={experienceRef} />
       <ProjectsSection ref={projectsRef} />
       <EducationSection ref={educationRef} />
       <CertificationsSection ref={certificationsRef} />

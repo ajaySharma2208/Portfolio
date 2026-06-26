@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FaArrowRight } from 'react-icons/fa';
@@ -6,7 +6,7 @@ import bankingImg from '../assets/banking_dashboard.png';
 import weatherImg from '../assets/weather_dashboard.png';
 
 const ProjectsSection = forwardRef((props, ref) => {
-  const projects = [
+  const defaultProjects = [
     {
       id: 'banking-system',
       title: 'Banking System',
@@ -26,6 +26,21 @@ const ProjectsSection = forwardRef((props, ref) => {
       link: '/projects/weather-app'
     }
   ];
+
+  const [customProjects, setCustomProjects] = useState([]);
+
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem('portfolio_custom_projects');
+      if (stored) {
+        setCustomProjects(JSON.parse(stored));
+      }
+    } catch (err) {
+      console.error('Failed to load custom projects', err);
+    }
+  }, []);
+
+  const projects = [...defaultProjects, ...customProjects];
 
   const containerVariants = {
     hidden: { opacity: 0 },

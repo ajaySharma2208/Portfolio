@@ -11,6 +11,7 @@ const Navbar = () => {
     { name: 'Home', target: '/' },
     { name: 'About', target: '/about' },
     { name: 'Skills', target: '/skills' },
+    { name: 'Experience', target: '/experience' },
     { name: 'Projects', target: '/projects' },
     { name: 'Education', target: '/education' },
     { name: 'Certifications', target: '/certifications' },

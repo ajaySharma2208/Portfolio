@@ -7,6 +7,8 @@ import Spinner from '../components/Spinner';
 const MainPortfolio = lazy(() => import('../pages/MainPortfolio'));
 const ProjectBanking = lazy(() => import('../pages/ProjectBanking'));
 const ProjectWeather = lazy(() => import('../pages/ProjectWeather'));
+const AdminPage = lazy(() => import('../pages/AdminPage'));
+const ProjectDetail = lazy(() => import('../pages/ProjectDetail'));
 
 const AppRoutes = () => {
   return (
@@ -17,14 +19,19 @@ const AppRoutes = () => {
           <Route index element={<MainPortfolio />} />
           <Route path="about" element={<MainPortfolio />} />
           <Route path="skills" element={<MainPortfolio />} />
+          <Route path="experience" element={<MainPortfolio />} />
           <Route path="projects" element={<MainPortfolio />} />
           <Route path="education" element={<MainPortfolio />} />
           <Route path="certifications" element={<MainPortfolio />} />
           <Route path="contact" element={<MainPortfolio />} />
 
+          {/* Admin Route */}
+          <Route path="admin" element={<AdminPage />} />
+
           {/* Dedicated project subpages */}
           <Route path="projects/banking-system" element={<ProjectBanking />} />
           <Route path="projects/weather-app" element={<ProjectWeather />} />
+          <Route path="projects/:projectId" element={<ProjectDetail />} />
 
           {/* Catch-all route */}
           <Route path="*" element={<MainPortfolio />} />

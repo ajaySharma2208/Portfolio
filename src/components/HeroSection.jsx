@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa';
 import { FiDownload, FiArrowRight } from 'react-icons/fi';
 import { motion } from 'framer-motion';
+import resumePdf from '../assets/Ajay_Sharma_Resume.pdf';
 
 const HeroSection = forwardRef((props, ref) => {
   const codeSnippet = `{
@@ -14,6 +15,14 @@ const HeroSection = forwardRef((props, ref) => {
   "loc": "Bhopal, India",
   "learning": true
 }`;
+const handleDownloadResume = () => {
+    const link = document.createElement('a');
+    link.href = resumePdf;
+    link.download = 'Ajay_Sharma_Resume.pdf';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
 
   return (
     <section
@@ -116,9 +125,7 @@ const HeroSection = forwardRef((props, ref) => {
               </Link>
 
               <button
-                onClick={() => {
-                  alert("Resume Download Placeholder: Customize with your CV file!");
-                }}
+                onClick={handleDownloadResume}
                 className="flex items-center gap-2 text-cyan-400 hover:text-cyan-300 px-4 py-3 rounded-xl font-bold transition-colors text-sm hover:underline cursor-pointer"
               >
                 <FiDownload />
