@@ -1,4 +1,8 @@
-const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+const rawApiBase = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+const API_BASE =
+  rawApiBase && !/^https?:\/\//i.test(rawApiBase) && !rawApiBase.startsWith('/')
+    ? `https://${rawApiBase}`
+    : rawApiBase;
 
 const TOKEN_KEY = 'admin_jwt_token';
 const USER_KEY = 'admin_username';
@@ -36,7 +40,17 @@ const request = async (path, options = {}) => {
 
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    const err = new Error(data.message || `Request failed (${res.status})`);
+    const isHostedWithoutApiBase =
+      res.status === 405 &&
+      !API_BASE &&
+      typeof window !== 'undefined' &&
+      !['localhost', '127.0.0.1'].includes(window.location.hostname);
+
+    const message = isHostedWithoutApiBase
+      ? 'Backend API URL (VITE_API_URL) is not configured in Vercel or needs a Redeploy.'
+      : data.message || `Request failed (${res.status})`;
+
+    const err = new Error(message);
     err.status = res.status;
     throw err;
   }
