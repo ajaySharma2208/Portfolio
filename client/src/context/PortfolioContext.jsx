@@ -3,7 +3,7 @@ import { DEFAULT_PORTFOLIO_DATA } from '../data/defaultPortfolioData';
 import { PortfolioContext } from './portfolioStore';
 import { api, getAuthToken } from '../services/api';
 
-const STORAGE_KEY = 'portfolio_cms_data_v4';
+const STORAGE_KEY = 'portfolio_cms_data_v5';
 const LEGACY_PROJECTS_KEY = 'portfolio_custom_projects';
 
 const mergeWithDefaults = (saved) => {

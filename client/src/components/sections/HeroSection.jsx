@@ -45,7 +45,7 @@ const HeroSection = forwardRef((props, ref) => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="lg:col-span-7 text-left space-y-6"
+            className="lg:col-span-6 text-left space-y-6"
           >
             {hero.badgeText && (
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-cyan-400 text-xs font-semibold uppercase tracking-widest">
@@ -142,16 +142,66 @@ const HeroSection = forwardRef((props, ref) => {
             </div>
           </motion.div>
 
-          {/* Right Column: Premium Code Graphic (Mock IDE) */}
+          {/* Right Column: Unified Developer Spotlight + Mock IDE Card */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="lg:col-span-5 w-full max-w-lg mx-auto"
+            className="lg:col-span-6 w-full max-w-2xl mx-auto relative"
           >
-            <div className="w-full rounded-2xl bg-card-dark border border-white/10 shadow-2xl overflow-hidden glassmorphism shadow-cyan-950/20">
+            {/* Subtle ambient glow behind card */}
+            <div className="absolute -inset-1 bg-gradient-to-tr from-cyan-500/20 via-sky-500/10 to-blue-600/20 rounded-3xl blur-xl opacity-70 pointer-events-none"></div>
+
+            <div className="relative w-full rounded-2xl bg-card-dark border border-white/10 shadow-2xl overflow-hidden glassmorphism shadow-cyan-950/30">
+              {/* Top Mini Cover Banner + Overlapping Portrait */}
+              {hero.profileImage && (
+                <div className="border-b border-white/10">
+                  {/* Cover Banner Strip */}
+                  <div className="h-24 bg-gradient-to-r from-[#0b1326] via-cyan-950/70 to-sky-950/80 relative px-6 flex items-center justify-end overflow-hidden">
+                    <div
+                      className="absolute inset-0 opacity-15 pointer-events-none"
+                      style={{
+                        backgroundImage:
+                          'radial-gradient(circle at 80% 40%, rgba(56, 189, 248, 0.45), transparent 55%)',
+                      }}
+                    ></div>
+                    <span className="relative z-10 font-mono text-xs tracking-widest uppercase text-cyan-300/80 border border-cyan-400/20 bg-slate-950/50 px-3.5 py-1.5 rounded-full">
+                      &lt;/&gt; MERN &bull; Java
+                    </span>
+                  </div>
+
+                  {/* Avatar + Quick Recruiter Metrics */}
+                  <div className="px-6 pb-6 -mt-14 flex flex-col sm:flex-row sm:items-end gap-5 relative z-10">
+                    <div className="p-1 rounded-full bg-gradient-to-tr from-cyan-400 via-sky-400 to-blue-500 shadow-glow w-28 h-28 flex-shrink-0">
+                      <div className="w-full h-full rounded-full overflow-hidden bg-slate-950">
+                        <img
+                          src={hero.profileImage}
+                          alt={hero.name}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-2.5 flex-grow pt-1">
+                      <div className="p-3 rounded-xl bg-slate-950/70 border border-white/5 text-center">
+                        <div className="text-sm sm:text-base font-extrabold text-cyan-400">7.57</div>
+                        <div className="text-[10px] font-mono text-slate-400 uppercase mt-0.5">CGPA</div>
+                      </div>
+                      <div className="p-3 rounded-xl bg-slate-950/70 border border-white/5 text-center">
+                        <div className="text-sm sm:text-base font-extrabold text-sky-400">150+</div>
+                        <div className="text-[10px] font-mono text-slate-400 uppercase mt-0.5">DSA</div>
+                      </div>
+                      <div className="p-3 rounded-xl bg-slate-950/70 border border-white/5 text-center">
+                        <div className="text-sm sm:text-base font-extrabold text-emerald-400">Intern</div>
+                        <div className="text-[10px] font-mono text-slate-400 uppercase mt-0.5">TechnoVani</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
               {/* Window Header */}
-              <div className="bg-slate-900/60 px-4 py-3 flex items-center justify-between border-b border-white/5">
+              <div className="bg-slate-900/60 px-5 py-3 flex items-center justify-between border-b border-white/5">
                 <div className="flex space-x-2">
                   <div className="w-3 h-3 rounded-full bg-rose-500"></div>
                   <div className="w-3 h-3 rounded-full bg-amber-500"></div>
@@ -162,8 +212,8 @@ const HeroSection = forwardRef((props, ref) => {
               </div>
 
               {/* Code Area */}
-              <div className="p-6 font-mono text-sm leading-relaxed overflow-x-auto text-slate-300 select-none">
-                <pre className="text-xs sm:text-sm">
+              <div className="p-6 font-mono text-sm leading-relaxed text-slate-300 select-none">
+                <pre className="text-xs sm:text-[13px] whitespace-pre-wrap break-words">
                   <code className="block">
                     <span className="text-pink-400">const</span>{' '}
                     <span className="text-sky-300">developer</span>{' '}

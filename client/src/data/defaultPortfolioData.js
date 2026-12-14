@@ -1,5 +1,5 @@
 export const DEFAULT_PORTFOLIO_DATA = {
-  seedVersion: 4,
+  seedVersion: 5,
   brand: {
     logoFirst: 'CodeWith',
     logoSecond: 'AJAY',
@@ -27,6 +27,7 @@ export const DEFAULT_PORTFOLIO_DATA = {
     linkedinUrl: 'https://www.linkedin.com/in/ajay-sharma-15b5a7298',
     email: 'ajaysharmaji6232@gmail.com',
     phone: '+91 6232655535',
+    profileImage: '/images/ajay_profile.jpg',
     resumeDataUrl: '',
     resumeFileName: 'Ajay_Sharma_Resume.pdf',
     codeSnippet: `{

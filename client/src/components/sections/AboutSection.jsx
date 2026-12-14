@@ -42,11 +42,11 @@ const AboutSection = forwardRef((props, ref) => {
             {about.softSkills && about.softSkills.length > 0 && (
               <div className="pt-4">
                 <h4 className="text-lg font-semibold text-slate-300 mb-3">Soft Skills</h4>
-                <div className="flex flex-wrap gap-2.5">
+                <div className="flex flex-wrap gap-2">
                   {about.softSkills.map((skill, index) => (
                     <span
                       key={index}
-                      className="px-4 py-2 text-sm rounded-lg bg-card-dark border border-white/5 text-slate-300 hover:text-cyan-400 hover:border-cyan-400/30 transition-all select-none"
+                      className="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-card-dark border border-white/5 text-slate-300 hover:text-cyan-400 hover:border-cyan-400/30 transition-all select-none whitespace-nowrap"
                     >
                       {skill}
                     </span>

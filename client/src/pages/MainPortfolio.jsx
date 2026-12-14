@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import HeroSection from '../components/sections/HeroSection';
 import AboutSection from '../components/sections/AboutSection';
 import SkillsSection from '../components/sections/SkillsSection';
@@ -10,8 +10,11 @@ import CertificationsSection from '../components/sections/CertificationsSection'
 import ContactSection from '../components/sections/ContactSection';
 import { usePortfolio } from '../context/portfolioStore';
 
+let initialPathHandled = false;
+
 const MainPortfolio = () => {
   const location = useLocation();
+  const navigate = useNavigate();
   const { portfolioData } = usePortfolio();
   const { sectionVisibility } = portfolioData;
 
@@ -25,6 +28,20 @@ const MainPortfolio = () => {
   const contactRef = useRef(null);
 
   useEffect(() => {
+    if (!initialPathHandled) {
+      const timer = setTimeout(() => {
+        initialPathHandled = true;
+        if ('scrollRestoration' in window.history) {
+          window.history.scrollRestoration = 'manual';
+        }
+        if (location.pathname !== '/') {
+          window.scrollTo(0, 0);
+          navigate('/', { replace: true });
+        }
+      }, 0);
+      return () => clearTimeout(timer);
+    }
+
     const pathToRef = {
       '/': heroRef,
       '/about': aboutRef,
@@ -43,7 +60,7 @@ const MainPortfolio = () => {
       }, 150);
       return () => clearTimeout(timer);
     }
-  }, [location.pathname]);
+  }, [location.pathname, navigate]);
 
   return (
     <div className="w-full">

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { toast } from 'react-hot-toast';
-import { FaSave, FaFilePdf, FaTrash } from 'react-icons/fa';
+import { FaSave, FaFilePdf, FaTrash, FaImage } from 'react-icons/fa';
 import { usePortfolio } from '../../context/portfolioStore';
 import { SectionEditorHeader } from './AdminHelpers';
 import { inputCls, labelCls } from './adminUtils';
@@ -36,6 +36,24 @@ const HeroEditor = () => {
         resumeFileName: file.name,
       }));
       toast.success(`Loaded ${file.name} — click Save Changes to apply`);
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleProfileImageUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > 2 * 1024 * 1024) {
+      toast.error('Image size must be under 2MB');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      setHeroForm((prev) => ({
+        ...prev,
+        profileImage: reader.result,
+      }));
+      toast.success('Profile image loaded — click Save Hero Changes to apply');
     };
     reader.readAsDataURL(file);
   };
@@ -201,6 +219,38 @@ const HeroEditor = () => {
               className={inputCls}
               value={heroForm.phone}
               onChange={(e) => setHeroForm({ ...heroForm, phone: e.target.value })}
+            />
+          </div>
+        </div>
+
+        <div className="pt-2 space-y-2">
+          <label className={labelCls}>Profile Photo (Upload or URL)</label>
+          <div className="flex flex-wrap items-center gap-3">
+            {heroForm.profileImage && (
+              <div className="w-12 h-12 rounded-full overflow-hidden border border-cyan-400/40 flex-shrink-0">
+                <img
+                  src={heroForm.profileImage}
+                  alt="Profile preview"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            )}
+            <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-950 border border-white/10 hover:border-cyan-400/30 text-xs font-semibold text-slate-300 cursor-pointer transition-colors">
+              <FaImage className="text-cyan-400" />
+              <span>Upload Photo</span>
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handleProfileImageUpload}
+                className="hidden"
+              />
+            </label>
+            <input
+              type="text"
+              className={`${inputCls} flex-1 min-w-[200px]`}
+              placeholder="/images/ajay_profile.jpg or https://..."
+              value={heroForm.profileImage || ''}
+              onChange={(e) => setHeroForm({ ...heroForm, profileImage: e.target.value })}
             />
           </div>
         </div>
