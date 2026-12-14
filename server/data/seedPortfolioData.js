@@ -1,4 +1,4 @@
-export const CURRENT_SEED_VERSION = 4;
+export const CURRENT_SEED_VERSION = 5;
 
 export const DEFAULT_PORTFOLIO_SEED = {
   slug: 'main',
@@ -30,6 +30,7 @@ export const DEFAULT_PORTFOLIO_SEED = {
     linkedinUrl: 'https://www.linkedin.com/in/ajay-sharma-15b5a7298',
     email: 'ajaysharmaji6232@gmail.com',
     phone: '+91 6232655535',
+    profileImage: '/images/ajay_profile.jpg',
     resumeDataUrl: '',
     resumeFileName: 'Ajay_Sharma_Resume.pdf',
     codeSnippet: `{
